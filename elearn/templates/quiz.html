@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }} · Quiz · E‑Learn{% endblock %}
+{% block content %}
+<h1>{{ quiz.title }}</h1>
+<form method="post" class="form">
+  {% for q in questions %}
+    <fieldset class="question">
+      <legend>Q{{ loop.index }}. {{ q.question_text }}</legend>
+      {% for key, text in {'a': q.choice_a, 'b': q.choice_b, 'c': q.choice_c, 'd': q.choice_d}.items() %}
+        <label class="choice">
+          <input type="radio" name="q{{ q.id }}" value="{{ key }}" required />
+          <span>({{ key|upper }}) {{ text }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% else %}
+    <p>No questions yet.</p>
+  {% endfor %}
+  <button class="btn-primary" type="submit">Submit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+:root{--bg:#0b0c10;--panel:#12151b;--muted:#9aa3b2;--text:#e8edf3;--brand:#6aa1ff;--brand-2:#a66bff;--ok:#10b981;--warn:#f59e0b;--err:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,var(--bg),#0d1117);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,system-ui,Arial}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1000px;margin:0 auto;padding:24px}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.site-header{position:sticky;top:0;background:rgba(13,17,23,.8);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid #1f2937}
+.logo{font-weight:700;letter-spacing:.2px}
+nav a{margin-left:16px}
+.hero{padding:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--panel),#0e1016);border:1px solid #1f2937;border-radius:12px;padding:16px}
+.btn,.btn-primary{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid #334155}
+.btn:hover,.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0}
+.form{display:grid;gap:12px;max-width:520px}
+.form input,.form textarea,.form select{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0b1020;color:var(--text)}
+.muted{color:var(--muted)}
+.flash-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.flash{padding:10px 12px;border-radius:10px}
+.flash.success{background:#052e1a;border:1px solid #064e3b}
+.flash.error{background:#3b0a0a;border:1px solid #7f1d1d}
+.flash.info{background:#0a1f3b;border:1px solid #1d4ed8}
+.progress{height:8px;background:#111827;border-radius:6px;overflow:hidden;border:1px solid #1f2937;margin:8px 0}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.lesson-list{padding-left:18px}
+.video{aspect-ratio:16/9;background:#0b1020;border:1px solid #1f2937;border-radius:12px;overflow:hidden;margin:12px 0}
+.video iframe{width:100%;height:100%}
+.site-footer{border-top:1px solid #1f2937;margin-top:24px}
+.stack{margin:24px 0}
+.choice{display:flex;gap:8px;margin:4px 0}
+.question{border:1px solid #1f2937;border-radius:10px;padding:12px;margin:8px 0;background:#0b1020}

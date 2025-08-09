@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Admin · E‑Learn{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<p class="muted">Create courses, lessons, and quizzes.</p>
+
+<section class="stack">
+  <h2>Create course</h2>
+  <form method="post" class="form">
+    <input type="hidden" name="action" value="create_course" />
+    <label>Title
+      <input type="text" name="title" required />
+    </label>
+    <label>Description
+      <textarea name="description" rows="3" required></textarea>
+    </label>
+    <button class="btn-primary" type="submit">Create course</button>
+  </form>
+</section>
+
+<section class="stack">
+  <h2>Create lesson</h2>
+  <form method="post" class="form">
+    <input type="hidden" name="action" value="create_lesson" />
+    <label>Course
+      <select name="course_id" required>
+        {% for c in courses %}
+          <option value="{{ c.id }}">{{ c.title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Title
+      <input type="text" name="lesson_title" required />
+    </label>
+    <label>Content (supports basic HTML)
+      <textarea name="content" rows="5" required></textarea>
+    </label>
+    <label>Video URL (optional, e.g. https://www.youtube.com/embed/..)
+      <input type="url" name="video_url" />
+    </label>
+    <label>Order index
+      <input type="number" name="order_index" value="0" />
+    </label>
+    <button class="btn-primary" type="submit">Create lesson</button>
+  </form>
+</section>
+
+<section class="stack">
+  <h2>Create quiz + first question (optional)</h2>
+  <form method="post" class="form">
+    <input type="hidden" name="action" value="create_quiz" />
+    <p>Select from preloaded lessons (based on ?course_id=ID query):</p>
+    <label>Preloaded lessons
+      <select name="lesson_id">
+        {% for l in lessons %}
+          <option value="{{ l.id }}">{{ l.title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Quiz title
+      <input type="text" name="quiz_title" required />
+    </label>
+
+    <details>
+      <summary>Add first question (optional)</summary>
+      <label>Question text
+        <textarea name="q_text" rows="3"></textarea>
+      </label>
+      <div class="grid two">
+        <label>A <input type="text" name="choice_a" /></label>
+        <label>B <input type="text" name="choice_b" /></label>
+        <label>C <input type="text" name="choice_c" /></label>
+        <label>D <input type="text" name="choice_d" /></label>
+      </div>
+      <label>Correct choice
+        <select name="correct_choice">
+          <option value="a">A</option>
+          <option value="b">B</option>
+          <option value="c">C</option>
+          <option value="d">D</option>
+        </select>
+      </label>
+    </details>
+
+    <button class="btn-primary" type="submit">Create quiz</button>
+  </form>
+</section>
+{% endblock %}
