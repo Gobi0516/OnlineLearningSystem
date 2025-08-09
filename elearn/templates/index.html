@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}E‑Learn · Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Learn anything, anytime.</h1>
+  <p>Simple, open‑source e‑learning platform. Create courses, publish lessons, take quizzes.</p>
+  {% if not user %}
+    <p><a class="btn-primary" href="{{ url_for('register') }}">Get started</a></p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Featured courses</h2>
+  <div class="grid">
+    {% for course in courses %}
+      <div class="card">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description[:160] }}{% if course.description|length > 160 %}…{% endif %}</p>
+        <a class="btn" href="{{ url_for('course_detail', course_id=course.id) }}">View course</a>
+      </div>
+    {% else %}
+      <p>No courses yet. {% if user and user.role == 'admin' %}Head to <a href="{{ url_for('admin') }}">Admin</a> to create one.{% endif %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

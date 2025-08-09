@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }} · E‑Learn{% endblock %}
+{% block content %}
+<h1>{{ course.title }}</h1>
+<p class="muted">{{ course.description }}</p>
+
+{% if user %}
+  <form method="post" action="{{ url_for('enroll', course_id=course.id) }}">
+    <button class="btn-primary" type="submit">Enroll</button>
+  </form>
+{% else %}
+  <p><a href="{{ url_for('login') }}">Login</a> to enroll.</p>
+{% endif %}
+
+<h2>Lessons</h2>
+<ol class="lesson-list">
+  {% for lesson in lessons %}
+    <li>
+      <a href="{{ url_for('lesson_detail', lesson_id=lesson.id) }}">{{ lesson.title }}</a>
+    </li>
+  {% else %}
+    <li>No lessons yet.</li>
+  {% endfor %}
+</ol>
+
+{% if user %}
+  {% set completed, total = progress %}
+  <p class="muted">Progress: {{ completed }}/{{ total }}</p>
+{% endif %}
+{% endblock %}

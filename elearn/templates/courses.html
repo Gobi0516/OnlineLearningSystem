@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Courses · E‑Learn{% endblock %}
+{% block content %}
+<h1>All courses</h1>
+<div class="grid">
+  {% for course in courses %}
+    <div class="card">
+      <h3>{{ course.title }}</h3>
+      <p>{{ course.description[:160] }}{% if course.description|length > 160 %}…{% endif %}</p>
+      <a class="btn" href="{{ url_for('course_detail', course_id=course.id) }}">View</a>
+    </div>
+  {% else %}
+    <p>No courses yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
